@@ -1,0 +1,94 @@
+body { 
+    font-family: Arial, sans-serif; 
+    margin: 0; 
+    background:#635f5f; 
+    color: white;
+}
+
+header { 
+    background:#111827;
+    color:white; 
+    padding:14px 18px; 
+}
+header a { 
+    color:white; 
+    text-decoration:none;
+    margin-right:12px; 
+}
+
+main { 
+    max-width: 980px;
+    margin: 22px auto;
+    padding: 0 16px; 
+}
+
+/* dropdown bar */
+.card {
+    background:rgb(99, 99, 100);
+    border-radius:12px;
+    padding:16px;
+    box-shadow:0 2px 8px rgba(0,0,0,.06);
+    margin-bottom:10px;
+    color: white;
+}
+
+textarea #live-chat{    
+    overflow-y: auto;
+    background-color: #635f5f !important;
+    color: white !important;
+}
+
+.dropdown-menu {
+    background-color: #414348 !important;
+    border: none;
+}
+
+.dropdown-item {
+    color: white !important;
+}
+
+.dropdown-item:hover {
+    background-color: #2f3136 !important;
+    color: white !important;
+}
+
+/* nav bar */
+.navbar {
+    background-color: #414348 !important;
+}
+
+.navbar .nav-link,
+.navbar .navbar-brand {
+    color: white !important;
+    font-size: large;
+    margin: 5px;
+    background-color: #111827 !important;
+    padding: 10px 40px !important;
+    border-radius: 8px;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+    color: #d1d5db !important;
+    background-color: #0a0e16 !important;
+}
+
+.inline-ele{
+    display: inline;
+}
+
+.pf-pic{
+    width: 120px;
+    height: 120px;
+    object-fit:cover;
+    border-radius:50%;
+    margin-bottom:12px;
+}
+
+.pf-pic-small{
+    width: 40px;
+    height: 40px;
+    object-fit:cover;
+    border-radius:50%;
+    margin-bottom:12px;
+}

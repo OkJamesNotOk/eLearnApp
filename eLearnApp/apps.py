@@ -1,0 +1,9 @@
+from django.apps import AppConfig
+
+
+class ElearnappConfig(AppConfig):
+    default_auto_field = 'django.db.models.BigAutoField'
+    name = 'eLearnApp'
+
+    def ready(self):
+        import eLearnApp.signals

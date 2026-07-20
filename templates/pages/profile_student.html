@@ -1,0 +1,29 @@
+{% extends "subs/base.html" %}
+{% load django_bootstrap5 %}
+{% load static %}
+
+{% block title %}Student Profile{% endblock %}
+{% block content%}
+
+<div class="card">
+    <p>Last Update: {{ last_update }}</p>
+</div>
+
+<div class="card">
+    <h2>Student Profile</h2>
+    {% if profile.profile_picture %}
+    <img src="{{ profile.profile_picture.url }}"
+        alt="Profile picture"
+        class="pf-pic"
+        >
+    {% else %}
+    <p>No profile picture uploaded.</p>
+    {% endif %}
+    <form action="/student_prof/" method="post" class="form" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% bootstrap_form form %}
+        <button type="submit" class="btn btn-primary">Update</button>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "subs/base.html" %}
+{% load django_bootstrap5 %}
+
+{% block content %}
+
+<div class="card">
+    <h3>Submissions: {{ content.title }}</h3>
+    <p class="text-muted">Course: {{ course.title }}</p>
+    <a href="{% url 'content_view' content.id %}" class="btn btn-secondary btn-sm">Back</a>
+</div>
+
+<div class="card">
+    {% if submissions %}
+        {% for s in submissions %}
+        <div class="border rounded p-3 mb-3">
+            <strong>Submission by {{ s.student.display_name }}</strong>
+            {% if s.title %}
+            <div class=""><strong>Title:</strong> {{ s.title }}</div>
+            {% endif %}
+            {% if s.submission_txt %}
+            <div class="mt-2">
+                <strong>Text:</strong>
+                <hr>
+                <p class="">{{ s.submission_txt }}</p>
+            </div>
+            {% endif %}
+            {% if s.submission_file %}
+            <div class="mt-2">
+                <strong>File:</strong>
+                <a href="{{ s.submission_file.url }}" target="_blank">Open file</a>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    {% else %}
+    <p>No submissions yet.</p>    
+    {% endif %}
+</div>
+
+{% endblock %}

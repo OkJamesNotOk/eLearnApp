@@ -1,0 +1,48 @@
+{% extends "subs/base.html" %}
+{% load django_bootstrap5 %}
+{% load static %}
+
+{% block title %}Course Enrollment{% endblock %}
+
+{% block content %}
+
+<!-- Not enrolled courses -->
+<div class="card">
+    <h2>Course Enrollment</h2>
+    <p>Browse and enroll in available courses</p>
+    {% for course in courses %}
+    {% if course in enrolled_courses %}
+
+    {% else %}
+    <div class="card">
+        <h3>{{ course.title}}</h3>
+        <p>{{ course.description }}</p>
+        
+        <form method="post" action="{% url 'enroll_course' course.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">Enroll</button>
+        </form>
+    </div>
+
+    {% endif %}
+    {% empty %}
+    <p>No courses available for enrollment.</p>
+
+{% endfor %}
+
+</div>
+
+<!-- enrolled courses -->
+{% if enrolled_courses %}
+<div class="card">
+    <h2>Enrolled courses</h2>
+    {% for course in enrolled_courses %}
+    <div class="card">
+        <h3><a href="{% url 'course_detail' course.id %}">{{ course.title }}</a></h3>
+        <p>{{ course.short_description }}</p>
+    </div>
+    {% endfor %}
+</div>
+
+{% endif %}
+{% endblock %}

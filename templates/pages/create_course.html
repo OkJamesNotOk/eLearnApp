@@ -1,0 +1,34 @@
+{% extends "subs/base.html" %}
+
+{% block title %}Create Course{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Create New Course</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <div class="card">
+            <label class="form-label">Course Title</label>
+            {{ form.title }}
+        </div>
+
+        <div class="card">
+            <label class="form-label">Short Description</label>
+            {{ form.short_description }}
+        </div>
+        
+        <div class="card">
+            <label class="form-label">Detail Description</label>
+            {{ form.detail_description }}
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Create Course
+        </button>
+    </form>
+</div>
+
+{% endblock %}

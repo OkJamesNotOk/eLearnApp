@@ -1,0 +1,32 @@
+<!-- page for selecting a chat room based on courses rntolled or taught -->
+{% extends "subs/base.html" %}
+{% load django_bootstrap5 %}
+{% load static %}
+
+{% block title %}Chat Room{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Select a Chat Room</h2>
+    <button id="general-chat" type="button" class="btn btn-primary">
+        Go to General Chat
+    </button>
+    <hr>
+    <select class="form-select" id="chat-select" name = "select-chat-name">
+        {% for id, title in rooms %}
+            <option value = "{{ id }}">{{ title }}</option>
+        {% endfor %}
+    </select>
+    <hr>
+    <button id="submit-chat-name" type="button" class="btn btn-primary">
+        Select Room
+    </button>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'eLearnApp/js/script.js' %}"></script>
+<script>
+    submitChatName();
+    goGeneralChat();
+</script>
+{% endblock %}

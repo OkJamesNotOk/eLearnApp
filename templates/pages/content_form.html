@@ -1,0 +1,19 @@
+{% extends "subs/base.html" %}
+{% load django_bootstrap5 %}
+
+{% block content %}
+<div class="card p-3">
+    {% if mode == "edit" %}
+    <h3>Edit Content {{ content.title }}</h3>
+    {% else %}
+    <h3>Add Content to {{ course.title }}</h3>
+    {% endif %}
+    
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% bootstrap_form form %}
+        <button class="btn btn-success">Save</button>
+    </form>
+</div>
+
+{% endblock %}

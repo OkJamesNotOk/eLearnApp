@@ -1,0 +1,73 @@
+{% extends "subs/base.html" %}
+{% load django_bootstrap5 %}
+
+{% block title %}User Search{% endblock %}  
+{% block content %}
+
+<div class="card p-3 mb-3">
+    <h2>User Search</h2>
+    <p class="text-muted mb-0">Search for students and teachers by display name or username.</p>
+</div>
+
+<div class="card p-3 mb-4">
+    <form method="get" class="form">
+        {% bootstrap_form form %}
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+</div>
+{% if q %}
+
+<div class="card p-3 mb-3">
+    <h4 class="mb-1">Results for: "{{ q }}"</h4>
+</div>
+
+<div class="card p-3 mb-4">
+    <h4>Teachers</h4>
+    <ul class="mb-0">
+    {% for t in teachers %}
+        <li class="mb-2">
+            <p>
+                Display Name: <a href="{% url 'user_detail' 'Teacher' t.id %}">
+                    {{ t.display_name }}
+                </a>
+                {% if t.user_profile.user.username %}
+                |
+                User Name: 
+                @{{ t.user_profile.user.username }}
+                {% endif %}
+            </p>
+        </li>
+    {% empty %}
+    <li>No teachers found.</li>
+    {% endfor %}
+    </ul>
+</div>
+
+<div class="card p-3">
+    <h4>Students</h4>
+    <ul class="mb-0">
+    {% for s in students %}
+        <li class="mb-2">
+            <p>
+                Display Name: <a href="{% url 'user_detail' 'Student' s.id %}">
+                    {{ s.display_name }}
+                </a>
+                {% if s.user_profile.user.username %}
+                |
+                User Name: 
+                @{{ s.user_profile.user.username }}
+                {% endif %}
+            </p>
+        </li>
+    {% empty %}
+    <li>No students found.</li>
+    {% endfor %}
+    </ul>
+</div>
+{% else %}
+<div class="card p-3">
+    <p class="mb-0 text-muted">Type a name or username, then press Search.</p>
+</div>
+{% endif %}
+
+{% endblock %}

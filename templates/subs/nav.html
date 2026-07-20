@@ -1,0 +1,93 @@
+<!-- horizontal navbar at top of the page -->
+{% load static %}
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        {% if user.is_authenticated %}
+        <div>eLearnApp 
+            {% if profile and profile.profile_picture %}
+            <img class="pf-pic-small"
+            src="{{ profile.profile_picture.url }}">
+            {% else %}
+            ({{ user.get_username}})
+            {% endif %}
+        </div>
+        <button 
+        class="navbar-toggler" 
+        type="button" 
+        data-bs-toggle="collapse" 
+        data-bs-target="#content" 
+        aria-controls="content" 
+        aria-expanded="false" 
+        aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="content">
+            <ul class="navbar-nav justify-content-evenly w-100 me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/">Home</a>
+                </li>
+                {% if role == "Teacher" %}
+                    {% include "subs/nav_t.html" %}
+                {% endif %}
+                {% if role == "Student" %}
+                    {% include "subs/nav_s.html" %}
+                {% endif %}
+                <li class="nav-item dropdown">
+                    <a 
+                    class="nav-link dropdown-toggle" 
+                    href="#" 
+                    role="button" 
+                    data-bs-toggle="dropdown" 
+                    aria-expanded="false">
+                        Account Options
+                    </a>
+                    <ul class="dropdown-menu text-center">
+                        {% if role == "Teacher" %}
+                            <li><a class="dropdown-item" href="/teacher_prof">Teacher Profile</a></li>
+                        {% endif %}
+                        {% if role == "Student" %}
+                            <li><a class="dropdown-item" href="/student_prof">Student Profile</a></li>
+                        {% endif %}
+                    
+                        <li><a class="dropdown-item" href="/logout">Logout</a></li>
+                    </ul>
+                </li>
+                <li><a class="nav-link" href="/chat/">Chat</a></li>
+                <li><a class="nav-link" href="/api-links/">API</a></li>
+                <li class="nav-item dropdown">
+                    <a 
+                    class="nav-link dropdown-toggle"
+                    href="#" role="button"
+                    data-bs-toggle="dropdown" 
+                    aria-expanded="false"
+                    >
+                        Notifications
+                    </a>
+                    <ul class="dropdown-menu text-center">
+                        {% if all_notif %}
+                        {% for n in all_notif %}
+                            <li>
+                                <div class="">
+                                    <div class="alert alert-warning">
+                                        <div>
+                                            {{ n.message }}
+                                            <br>
+                                            <small class="text-muted">
+                                                {{ n.created_at|date:"d M Y, H:i" }}
+                                            </small>
+                                        </div>
+                                    </div>    
+                                </div>
+                            </li>
+                        {% endfor %}
+                        {% endif %}
+                    </ul>
+                </li>
+            </ul>
+
+        {% else %}
+            <div>eLearnApp</div>
+        {% endif %}
+        </div>
+    </div>
+</nav>

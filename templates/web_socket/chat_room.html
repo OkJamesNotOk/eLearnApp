@@ -1,0 +1,29 @@
+<!-- chat page after selecting a room -->
+{% extends "subs/base.html" %}
+{% load django_bootstrap5 %}
+{% load static %}
+
+{% block title %}Chat Room{% endblock %}
+{% block content %}
+
+
+<div class="card">
+    <h2>{{ name }}</h2>
+    <textarea id="live-chat" class="form-control" cols =50 rows="20" readonly></textarea>
+    <br>
+    <input id="input-msg" type="text" size="150">
+    <br>
+    <button id="send-msg" class="btn btn-primary">Send Message</button>
+</div>
+
+{{ course_id|json_script:"room-id" }}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'eLearnApp/js/script.js' %}"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () =>{
+        chatRoom();
+    });
+</script>
+{% endblock %}

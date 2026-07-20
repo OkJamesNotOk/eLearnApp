@@ -1,0 +1,68 @@
+{% extends "subs/base.html" %}
+{% load django_bootstrap5 %}
+{% load static %}
+
+{% block title %}Content Details{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h3>{{ content.title }}</h3>
+    <hr>
+    <p>{{ content.description }}</p>
+    {% if content.attachment %}
+    <hr>
+    <p class="mb-0">
+        <b>
+            Attachment:
+        </b>
+        <a href="{{ content.attachment.url }}" target="_blank" rel="noopener">
+            Download/View
+        </a>
+    </p>
+    {% endif %}
+</div>
+
+{% if role == "Teacher" %}
+<div class="card">
+    <div class="d-flex gap-1">
+
+        <a href="{% url 'content_edit' content.id %}" class="btn btn-primary w-50">
+            Edit
+        </a>
+
+        <form 
+        method="POST"
+        action="{% url 'content_delete' content.id %}"
+        class="w-50"
+        >
+            {% csrf_token %}
+            <button type="submit"
+                class="btn btn-danger w-100"
+                onclick="return confirm('Delete this content?');">
+                Delete
+            </button>
+        </form>
+    </div>
+    <a href="{% url 'content_submissions' content.id %}" class="btn btn-info">
+        View Submissions
+    </a>
+{% endif %}
+</div>
+{% if role == "Student" %}
+<div class="card">
+    <!-- Student Submission -->
+    {% if role == "Student" %}
+        <a href="{% url 'content_submit' content.id %}"
+        class="btn btn-success">
+            Submit Work
+        </a>
+    {% endif %}
+</div>
+{% endif %}
+<hr>
+<a href="{% url 'course_detail' course.id %}" class="card btn btn-secondary mt-2">
+    Back to Course
+</a>
+
+{% endblock %}

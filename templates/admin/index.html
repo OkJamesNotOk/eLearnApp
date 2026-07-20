@@ -1,0 +1,17 @@
+{% extends "admin/index.html" %}
+
+{% block content %}
+
+{% if role_setup_note %}
+<div class="messagelist">
+    <div class="warning">
+        <strong>Important:</strong> {{ role_setup_note }}
+        <br>
+        <br>
+    </div>
+</div>
+{% endif %}
+
+{{ block.super }}
+
+{% endblock %}

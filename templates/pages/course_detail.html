@@ -1,0 +1,152 @@
+{% extends "subs/base.html" %}
+{% load django_bootstrap5 %}
+{% load static %}
+
+{% block title %}Course Details{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <div class="card">
+        <h3>{{ course.title }}</h3>
+        <p>{{ course.short_description }}</p>
+    </div>
+    <button 
+    class="btn btn-primary btn-sm"
+    type="button"
+    data-bs-toggle="collapse"
+    data-bs-target="#courseDetailCollapse"
+    aria-expanded="false"
+    aria-controls="courseDetailCollapse">View detail</button>
+
+    <div class="card collapse mt-3" id="courseDetailCollapse">
+        <h4>Course Detail</h4>
+        {% if course.detail_description %}
+            <p>{{ course.detail_description|linebreaksbr }}</p>
+        {% else %}
+            <p>No detailed description available.</p>
+        {% endif %}
+    </div>
+    
+    {% if role == "Student" %}
+        {% if is_enrolled %}
+        <p>You are enrolled in this course.</p>
+        {% endif %}
+    {% endif %}
+    {% if is_owner %}
+    <p>You are the owner of this course.</p>
+    {% endif %}
+</div>
+
+
+<div class="card p-3 mt-3">
+    <h4>Course Content</h4>
+    {% for item in contents %}
+    <div class="card p-2 mb-2">
+        <h4><a href="{% url 'content_view' item.id %}"><strong>{{ item.title }}</strong></a></h4>
+        {% if role == "Student" and is_enrolled %}
+            <!-- submission status -->
+            <div class="justify-content-center d-flex w-100">
+                {% if item.id not in submitted_content_ids %}
+                <span class="badge text-bg-warning ms-2 w-50">Not submitted</span>
+                {% else %}
+                <span class="badge text-bg-success ms-2 w-50">Submitted</span>
+                {% endif %}
+
+                <!-- deadline status -->
+                {% if item.deadline %}
+                    {% if now > item.deadline %}
+                    <span class="badge text-bg-danger ms-2 w-50">Overdue</span>
+                    {% else %}
+                    <span class="badge text-bg-info ms-2 w-50">Due: {{ item.deadline|date:"d M Y, H:i" }}</span>
+                    {% endif %}
+                    {% else %}
+                    <span class="badge text-bg-secondary ms-2 w-50">No deadline</span>
+                {% endif %}
+            </div>
+        {% endif %}
+        <button 
+        class="btn btn-primary"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#ContentDetailCollapse{{ forloop.counter }}"
+        aria-expanded="false"
+        aria-controls="ContentDetailCollapse{{ forloop.counter }}">View Content for {{ item.title }}</button>
+
+        <div class="border collapse mt-3" id="ContentDetailCollapse{{ forloop.counter }}">
+            <p>{{ item.description|linebreaksbr  }}</p>
+            {% if item.attachment %}
+            <div class="mt-2">
+                <b>Attachment:</b>
+                <a href="{{ item.attachment.url }}" target="_blank" rel="noopener">
+                    {{ item.attachment.name|cut:"course_content_files/" }}
+                </a>
+            </div>
+            {% else %}
+                <div class="mt-2 text-muted">
+                    <small>No attachment</small>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    {% empty %}
+    <p>No content yet.</p>
+    {% endfor %}
+</div>
+
+
+{% if is_owner %}
+<div class="card gap-2">
+    <h4>Enrolled Students (Total: {{ enrolled_count }})</h4>
+    {% if enrolled_students %}
+        {% for s, fb in feedback_map %}
+        <div class="border rounded p-2">
+            <p>
+                Student name: {{ s.display_name }}
+                <form method="POST" action="{% url 'remove_student' course.id s.id %}"
+                style="display:inline;"
+                onsubmit="return confirm('Remove this student from the course?');">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger btn-sm">
+                        Remove Student From Course
+                    </button>
+                </form>
+            </p>
+            {% if fb %}
+            <hr>
+            <p class="mt-2 mb-0"><b class="text-muted">Feedbacks:</b> {{ fb.feedback }}</p>
+            <small class="text-muted">Submitted: {{ fb.created_at }}</small>
+            {% else %}
+            <p class="text-muted mt-2 mb-0">No feedback submitted.</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="mb-0">No students enrolled yet.</p>
+    {% endif %}
+</div>
+<div class="card">
+    <a href="{% url 'course_edit' course.id %}" class="btn btn-primary">Edit Course</a>
+</div>
+{% endif %}
+
+{% if role == "Student" and is_enrolled %}
+<div class="card p-3 mt-3">
+    <h4>Course Feedback</h4>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="course_feedback">
+        {% bootstrap_form feedback_form %}
+        <button class="btn btn-primary">Submit Feedback</button>
+    </form>
+
+    {% if feedback_obj %}
+        <p class="text-muted mt-2 mb-0">
+            Last submitted: {{ feedback_obj.created_at }}
+        </p>
+    {% endif %}
+</div>
+{% endif %}
+
+{% endblock %}

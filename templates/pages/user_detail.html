@@ -1,0 +1,19 @@
+{% extends "subs/base.html" %}
+{% load django_bootstrap5 %}
+
+{% block title %}User Detail{% endblock %}  
+{% block content %}
+
+<div class="card p-3">
+    <h2>{{ target_role }} Profile</h2>
+
+    {% if target.profile_picture %}
+    <img src="{{ target.profile_picture.url }}" class="pf-pic" alt="Profile picture">
+    {% endif %}
+    <p></p>
+    <h3>Display Name: {{ target.display_name }}</h3>
+    <p></p>
+    <p>Bio: {{ target.bio }}</p>
+</div>
+
+{% endblock %}

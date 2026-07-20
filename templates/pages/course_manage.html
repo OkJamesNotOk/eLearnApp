@@ -1,0 +1,36 @@
+{% extends "subs/base.html" %}
+{% load django_bootstrap5 %}
+{% load static %}
+
+
+{% block content %}
+
+<div class="card p-3">
+    <h3>My Courses</h3>
+
+    {% if courses %}
+        {% for course in courses %}
+            <div class="card p-2 mb-2">
+                <strong>{{ course.title }}</strong>
+                <div class="mt-2 d-flex gap-1">
+                    <a href="{% url 'course_detail' course.id %}" class="btn btn-sm btn-primary flex-fill">View</a>
+                    <a href="{% url 'course_edit' course.id %}" class="btn btn-sm btn-secondary flex-fill">Edit</a>
+                    <form method="POST" action="{% url 'course_delete' course.id %}" class="flex-fill">
+                        {% csrf_token %}
+                        <button 
+                        type="submit"
+                        class="btn btn-danger btn-sm w-100"
+                        onclick="return confirm('Delete this course?');">
+                        Delete
+                        </button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No courses created yet.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "subs/base.html" %}
+{% load django_bootstrap5 %}
+{% block title %}Home - eLearn{% endblock %}
+{% load static %}
+
+{% block content %}
+{% if role == "Student" %}
+<div class="card">
+    <div class="d-flex">
+        <h2>Student Home</h2>
+        {% if profile.profile_picture %}
+        <img src="{{ profile.profile_picture.url }}"
+            alt="Profile picture"
+            class="pf-pic-small"
+            >
+        {% else %}
+        <p class="text-muted small">No profile picture uploaded.</p>
+        {% endif %}
+    </div>
+    <p class="card">Welcome, {{username}}</p>
+</div>
+{% if courses_enrolled %}
+<div class="card">
+<h3>Courses Enrolled</h3>
+    {% for course in courses_enrolled %}
+        <div class="card"><h4><a href="{% url 'course_detail' course.id %}">{{ course.title }}</a></h4></div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endif %}
+
+
+{% if role == "Teacher" %}
+<div class="card">
+    <div class="d-flex gap-3">
+        <h2>Teacher Home</h2>
+        {% if profile.profile_picture %}
+        <img src="{{ profile.profile_picture.url }}"
+            alt="Profile picture"
+            class="pf-pic-small"
+            >
+        {% else %}
+        <p class="text-muted small">No profile picture uploaded.</p>
+        {% endif %}
+    </div>
+    <p class="card">Welcome, {{username}}</p>
+</div>
+{% if courses_taught %}
+<div class="card">
+<h3>Courses Taught</h3>
+    {% for course in courses_taught %}
+        <div class="card"><h4><a href="{% url 'course_detail' course.id %}">{{ course.title }}</a></h4></div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endif %}
+
+{% if notif %}
+<div class="card mb-3 border-warning">
+    <h4 class="text-warning">Notifications</h4>
+    {% for n in notif %}
+    <div class="alert alert-warning d-flex justify-content-between align-items-center">
+        <div>
+            {{ n.message }}
+            <br>
+            <small class="text-muted">
+                {{ n.created_at|date:"d M Y, H:i" }}
+            </small>
+        </div>
+        <form method="POST" action="{% url 'dismiss_notif' n.id %}">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-danger">X</button>
+        </form>
+    </div>    
+    {% endfor %}
+</div>
+{% endif %}
+
+{% endblock %}

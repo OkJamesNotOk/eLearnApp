@@ -1,0 +1,20 @@
+{% extends "subs/base.html" %}
+{% load django_bootstrap5 %}
+
+{% block content %}
+<div class="card p-3">
+  <h3>Submit Work: {{ content.title }}</h3>
+
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% bootstrap_form form %}
+    <button class="btn btn-success">Submit</button>
+    <a href="{% url 'content_view' content.id %}" class="btn btn-secondary">Cancel</a>
+  </form>
+
+  {% if submission and submission.submission_file %}
+    <hr>
+    <p><strong>Current file:</strong> <a href="{{ submission.submission_file.url }}">Download</a></p>
+  {% endif %}
+</div>
+{% endblock %}

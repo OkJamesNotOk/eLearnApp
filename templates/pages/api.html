@@ -1,0 +1,95 @@
+{% extends "subs/base.html" %}
+{% load django_bootstrap5 %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h2>Sample API Links</h2>
+
+    {% if user.is_authenticated %}
+
+    {% if role == "Teacher" %}
+        <h4>Teacher Links</h4>
+        <ul>
+            <li>
+                <p>Teacher List
+                    <br>
+                <a href="/api/teacher/">/api/teacher/</a></p>
+            </li>
+            <li>
+                <p>Courses
+                    <br>
+                <a href="/api/courses/">/api/courses/</a></p>
+            </li>
+
+            <li>
+                <p>Course Detail
+                    <br>
+                <a href="/api/courses/1/">/api/courses/1/</a></p>
+            </li>
+
+            <li>
+                <p>Course Content
+                    <br>
+                <a href="/api/content/">/api/content/</a></p>
+            </li>
+
+            <li>
+                <p>Course Content Detail
+                    <br>
+                <a href="/api/content/1/">/api/content/1/</a></p>
+            </li>
+
+            <li>
+                <p>User Search API
+                    <br>
+                <a href="/api/users/?q=teacher">/api/users/?q=teacher/</a></p>
+            </li>
+        </ul>
+
+        <p class="text-muted">
+        Note: Change <code>1</code> to a real id.
+        </p>
+    {% endif %}
+
+    {% if role == "Student" %}
+        <h4>Student Links</h4>
+        <ul>
+            <li>
+                <p>Student Profile
+                    <br>
+                <a href="/api/student/">/api/student/</a></p>
+            </li>
+            <li>
+                <p> Enrolled Courses
+                    <br>
+                <a href="/api/courses/">/api/courses/</a></p>
+            </li>
+            <li>
+                <p>Course Detail
+                    <br>
+                <a href="/api/courses/1/">/api/courses/1/</a></p>          
+            </li>
+
+            <li>
+                <p>Course Content
+                    <br>
+                <a href="/api/content/">/api/content/</a></p>
+            </li>
+            <li>
+                <p>Course Content Detail
+                    <br>
+                <a href="/api/content/1/">/api/content/1/</a></p>
+            </li>
+            <p class="text-muted">
+            Note: Change <code>1</code> to a real id.
+            </p>
+        </ul>
+    {% endif %}
+
+    {% else %}
+    <p>Please log in to see API links.</p>
+    {% endif %}
+</div>
+
+{% endblock %}
