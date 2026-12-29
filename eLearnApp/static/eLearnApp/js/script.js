@@ -31,7 +31,7 @@ function chatRoom(){
 
     // create a new websocket connection 
     const chat = new WebSocket(
-        "ws://"
+        (window.location.protocol === "https:" ? "wss://" : "ws://")
         + window.location.host
         + "/ws/chat/"
         + roomID
